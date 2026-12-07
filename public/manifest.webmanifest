@@ -1,0 +1,23 @@
+{
+  "name": "Picses Creative Studio",
+  "short_name": "Picses",
+  "description": "Offline-first creative and developer studio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101117",
+  "theme_color": "#101117",
+  "icons": [
+    {
+      "src": "/picses-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/picses-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
