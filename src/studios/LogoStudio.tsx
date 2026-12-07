@@ -187,7 +187,8 @@ export default function LogoStudio({ onBack, onSave, initialData }: { onBack: ()
     ctx.beginPath();
     if (it.kind === 'rect') {
       const r = Math.min(22, w / 8, h / 8);
-      if ('roundRect' in ctx) (ctx as any).roundRect(-w / 2, -h / 2, w, h, r);
+      const roundRect = (ctx as any).roundRect;
+      if (typeof roundRect === 'function') roundRect.call(ctx, -w / 2, -h / 2, w, h, r);
       else ctx.rect(-w / 2, -h / 2, w, h);
     } else if (it.kind === 'circle') {
       ctx.arc(0, 0, w / 2, 0, Math.PI * 2);
@@ -547,7 +548,7 @@ export default function LogoStudio({ onBack, onSave, initialData }: { onBack: ()
   };
   const ungroupSelected = () => {
     const groups = new Set(items.filter((i) => selectedIds.includes(i.id)).map((i) => i.groupId).filter((v): v is string => !!v));
-    commit(items.map((i) => (selectedIds.includes(i.id) || groups.has(i.groupId)) ? (({ groupId, ...rest }) => rest)(i) : i));
+    commit(items.map((i) => (selectedIds.includes(i.id) || (!!i.groupId && groups.has(i.groupId))) ? (({ groupId, ...rest }) => rest)(i) : i));
   };
   const alignSelected = (mode: 'left' | 'center' | 'right' | 'distribute-h' | 'top' | 'middle' | 'bottom' | 'distribute-v') => {
     if (selectedIds.length < 2) return;
@@ -797,7 +798,7 @@ export default function LogoStudio({ onBack, onSave, initialData }: { onBack: ()
                   <circle cx={it.x} cy={it.y - b.h / 2 - 30} r={6} fill="#fff" stroke="#8b5cf6" strokeWidth={2} onPointerDown={(e) => beginTransform(e, 'rotate')} style={{ cursor: 'grab' }}/>
                   {/* path nodes */}
                   {it.kind === 'path' && (it.points || []).map((p, n) => {
-                    const hs = it.handles?.length === it.points?.length ? it.handles : bezierHandles(it.points || []);
+                    const hs = it.handles && it.points && it.handles.length === it.points.length ? it.handles : bezierHandles(it.points || []);
                     const h = hs[n];
                     return <g key={n}>
                       <line x1={p.x} y1={p.y} x2={h.in.x} y2={h.in.y} stroke="#8b5cf6" strokeWidth="1.5"/>

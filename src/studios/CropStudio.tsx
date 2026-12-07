@@ -327,8 +327,8 @@ export default function CropStudio({ onBack, onSave, initialData }: { onBack: ()
     for (let i = 0; i < segments.length; i++) {
       for (let j = i + 2; j < segments.length; j++) {
         if (i === 0 && j === segments.length - 1) continue;
-        const [[ax, ay], [bx, by]] = segments[i];
-        const [[cx, cy], [dx, dy]] = segments[j];
+        const [{ x: ax, y: ay }, { x: bx, y: by }] = segments[i];
+        const [{ x: cx, y: cy }, { x: dx, y: dy }] = segments[j];
         const cross = (ox: number, oy: number, ax_: number, ay_: number, bx_: number, by_: number) => (ax_ - ox) * (by_ - oy) - (ay_ - oy) * (bx_ - ox);
         const d1 = cross(ax, ay, bx, by, cx, cy);
         const d2 = cross(ax, ay, bx, by, dx, dy);
