@@ -482,11 +482,11 @@ export function SpriteStudio({ onBack, onSave, initialData }: { onBack: () => vo
           <span className="sprite-sheet-hint"><Maximize2 size={14}/> Open fullscreen</span>
         </button>
       </Panel>}
+      {sheetModal && <div className="sprite-sheet-modal" role="dialog" aria-modal="true" onClick={(e) => { if (e.target === e.currentTarget) setSheetModal(false); }}>
+        <button className="sprite-sheet-close" onClick={() => setSheetModal(false)} aria-label="Close"><X size={20}/></button>
+        <img src={sheetPreview} alt="Sprite sheet fullscreen" />
+      </div>}
     </div>
-            {sheetModal && <div className="sprite-sheet-modal" role="dialog" aria-modal="true" onClick={(e) => { if (e.target === e.currentTarget) setSheetModal(false); }}>
-      <button className="sprite-sheet-close" onClick={() => setSheetModal(false)} aria-label="Close"><X size={20}/></button>
-      <img src={sheetPreview} alt="Sprite sheet fullscreen" />
-    </div>}
   </StudioFrame>;
 }
 

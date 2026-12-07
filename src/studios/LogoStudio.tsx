@@ -882,4 +882,4 @@ export default function LogoStudio({ onBack, onSave, initialData }: { onBack: ()
       </div>}
     </div>
   </StudioFrame>;
-}                                                                                                             }
+}
