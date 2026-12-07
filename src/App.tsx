@@ -55,7 +55,7 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectRecord | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [splash, setSplash] = useState(true);
-  useEffect(() => { const timer = window.setTimeout(() => setSplash(false), 1850); return () => window.clearTimeout(timer); }, []);
+  useEffect(() => { const timer = window.setTimeout(() => setSplash(false), 5000); return () => window.clearTimeout(timer); }, []);
   useEffect(() => { void activateStoredFonts(); }, []);
   useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; try { localStorage.setItem('picses-theme',dark?'dark':'light'); } catch {} }, [dark]);
   useEffect(() => { void storageEstimate().then(async estimate => { const persistent = await navigator.storage?.persisted?.().catch(()=>false); setStorageInfo({usage:estimate?.usage,quota:estimate?.quota,persistent}); }).catch(()=>{}); }, [settingsOpen]);
